@@ -13,24 +13,7 @@
 
 ## 逻辑拓扑总览
 
-```mermaid
-flowchart LR
-    ISP["ISP PPPoE 双栈接入<br/>IPv4 动态公网 + IPv6 /56 PD"] -->|"WAN (pppoe-wan)"| MainGW["main-gw 主网关<br/>x86 OpenWrt 24.10 / kernel 6.6"]
-
-    subgraph GWPlane["核心网络与安全控制平面 (main-gw)"]
-        FW["fw4 / nftables 状态防火墙<br/>WAN 入站默认 REJECT"]
-        DNS["dnsmasq Split DNS<br/>RFC 1918 + ULA 双栈解析"]
-        RP["统一 HTTPS 反向代理<br/>TLS 终结 / Host 透传 / IP 过滤"]
-        Overlay["Overlay 组网节点<br/>EasyTier 加密隧道"]
-    end
-
-    MainGW --- GWPlane
-    MainGW -->|"LAN 二/三层互联<br/>192.168.100.0/24 + fd00:db8:100::/64"| LanBridge["lan-bridge 旁路接入节点<br/>ARM QWRT / 交换接入 + 边缘存储"]
-
-    LanBridge -->|"千兆/百兆有线交换口"| WiredClients["有线终端与 WOL 主机<br/>192.168.100.x"]
-    LanBridge -->|"无线接入"| WirelessClients["无线与物联网终端"]
-    MainGW -->|"UDP 9 广播 / 静态邻居表"| WiredClients
-```
+![OpenWrt 双路由 IPv4/IPv6 双栈边缘网络拓扑](./topology/network-topology.svg)
 
 ## 核心网络设计决策
 

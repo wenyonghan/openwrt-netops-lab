@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 884" width="1320" height="884" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif">
+  <defs>
+    <filter id="card-shadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.10"/>
+    </filter>
+
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#D97706"/>
+    </marker>
+
+    <!-- ISP Dual-Stack Cloud Icon -->
+    <g id="icon-isp-cloud" filter="url(#card-shadow)">
+      <path d="M-23,14 L23,14 A12,12 0 0,0 25,-9 A16,16 0 0,0 -7,-16 A13,13 0 0,0 -24,-4 A10,10 0 0,0 -23,14 Z"
+            fill="#E0F2FE" stroke="#0369A1" stroke-width="1.6"/>
+      <text x="1" y="4.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#075985">ISP</text>
+    </g>
+
+    <!-- Core Gateway Router Icon (Classic blue cylindrical puck with 4-way arrows + GW badge) -->
+    <g id="icon-router" filter="url(#card-shadow)">
+      <path d="M-24,-4 L-24,10 A24,10 0 0,0 24,10 L24,-4 Z" fill="#1E40AF" stroke="#1E3A8A" stroke-width="1.3"/>
+      <ellipse cx="0" cy="-4" rx="24" ry="10.5" fill="#2563EB" stroke="#1E3A8A" stroke-width="1.3"/>
+      <path d="M-12,-8 L12,0 M-12,0 L12,-8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+      <polygon points="14,1 8,2 11,-2.5" fill="#FFFFFF"/>
+      <polygon points="-14,-9 -8,-10 -11,-5.5" fill="#FFFFFF"/>
+      <polygon points="14,-9 8,-10 11,-5.5" fill="#FFFFFF"/>
+      <polygon points="-14,1 -8,2 -11,-2.5" fill="#FFFFFF"/>
+      <rect x="7" y="7" width="21" height="11" rx="3" fill="#0F172A"/>
+      <text x="17.5" y="15.2" text-anchor="middle" font-size="7.2" font-weight="700" fill="#FFFFFF">GW</text>
+    </g>
+
+    <!-- L2 Access Switch / Bypass Bridge Icon -->
+    <g id="icon-l2-switch" filter="url(#card-shadow)">
+      <polygon points="-26,-7 -16,-16 26,-16 16,-7" fill="#38BDF8" stroke="#0C4A6E" stroke-width="1.3" stroke-linejoin="round"/>
+      <polygon points="16,-7 26,-16 26,6 16,15" fill="#0369A1" stroke="#0C4A6E" stroke-width="1.3" stroke-linejoin="round"/>
+      <rect x="-26" y="-7" width="42" height="22" rx="2" fill="#0284C7" stroke="#0C4A6E" stroke-width="1.3"/>
+      <path d="M-18,0 L6,0 M-18,8 L6,8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+      <polygon points="9,0 3,-3.5 3,3.5" fill="#FFFFFF"/>
+      <polygon points="-21,8 -15,4.5 -15,11.5" fill="#FFFFFF"/>
+      <rect x="6" y="7" width="20" height="11" rx="3" fill="#0F172A"/>
+      <text x="16" y="15.2" text-anchor="middle" font-size="7.2" font-weight="700" fill="#FFFFFF">AP</text>
+    </g>
+
+    <!-- Server / WOL Host Icon -->
+    <g id="icon-server" filter="url(#card-shadow)">
+      <rect x="-16" y="-21" width="32" height="42" rx="3" fill="#334155" stroke="#0F172A" stroke-width="1.3"/>
+      <rect x="-11" y="-16" width="22" height="6" rx="1.5" fill="#1E293B" stroke="#64748B" stroke-width="0.8"/>
+      <rect x="-11" y="-7" width="22" height="6" rx="1.5" fill="#1E293B" stroke="#64748B" stroke-width="0.8"/>
+      <rect x="-11" y="2" width="22" height="6" rx="1.5" fill="#1E293B" stroke="#64748B" stroke-width="0.8"/>
+      <circle cx="-7" cy="14" r="2" fill="#10B981"/>
+      <circle cx="-1" cy="14" r="2" fill="#38BDF8"/>
+    </g>
+
+    <!-- PC Endpoint Icon -->
+    <g id="icon-pc" filter="url(#card-shadow)">
+      <rect x="-22" y="-18" width="44" height="28" rx="3" fill="#334155" stroke="#0F172A" stroke-width="1.3"/>
+      <rect x="-18" y="-14" width="36" height="20" rx="1.5" fill="#E0F2FE"/>
+      <path d="M-12,-4 L-4,-8 L4,-2 L12,-9" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-4" y="10" width="8" height="6" fill="#475569"/>
+      <rect x="-14" y="16" width="28" height="4" rx="1.5" fill="#334155"/>
+    </g>
+
+    <!-- Wireless / IoT Endpoint Icon -->
+    <g id="icon-wifi-client" filter="url(#card-shadow)">
+      <rect x="-18" y="-17" width="36" height="34" rx="5" fill="#334155" stroke="#0F172A" stroke-width="1.3"/>
+      <rect x="-14" y="-13" width="28" height="26" rx="3" fill="#E0F2FE"/>
+      <path d="M-8,-2 A11,11 0 0,1 8,-2" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round"/>
+      <path d="M-5,2.5 A6.5,6.5 0 0,1 5,2.5" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="0" cy="7.5" r="2.2" fill="#0369A1"/>
+    </g>
+
+    <!-- Emerald Padlock Icon for Encrypted Overlay Tunnel -->
+    <g id="icon-lock">
+      <circle cx="0" cy="1" r="13" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
+      <rect x="-6" y="-1" width="12" height="9" rx="2" fill="#059669"/>
+      <path d="M-3.5,-1 L-3.5,-4 A3.5,3.5 0 0,1 3.5,-4 L3.5,-1" fill="none" stroke="#059669" stroke-width="1.8"/>
+      <circle cx="0" cy="3.5" r="1.2" fill="#FFFFFF"/>
+    </g>
+  </defs>
+
+  <!-- Outer Canvas & Header -->
+  <rect x="1" y="1" width="1318" height="882" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M1,15 A14,14 0 0,1 15,1 L1305,1 A14,14 0 0,1 1319,15 L1319,62 L1,62 Z" fill="#F8FAFC"/>
+  <line x1="1" y1="62" x2="1319" y2="62" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="26" y="30" font-size="17" font-weight="800" fill="#0F172A">OpenWrt 双路由 IPv4 / IPv6 双栈边缘网络工程拓扑</text>
+  <text x="26" y="49" font-size="11.5" fill="#475569">openwrt-netops-lab | PPPoE 双栈 (/56 PD) · fw4/nftables 状态防火墙 · dnsmasq Split DNS · HTTPS 反向代理 · EasyTier Overlay · 外网 WOL</text>
+
+  <!-- Zone 1: External / WAN & Remote Access -->
+  <rect x="160" y="76" width="1000" height="134" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="174" y="94" font-size="11.5" font-weight="700" fill="#334155">External / WAN &amp; Remote Access Zone (互联网边界与远程访问)</text>
+
+  <!-- Zone 2: Core Gateway & Security Control Plane -->
+  <rect x="160" y="248" width="1000" height="208" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="174" y="266" font-size="11.5" font-weight="700" fill="#1E40AF">Core Gateway &amp; Control Plane — main-gw (x86 OpenWrt 24.10 / kernel 6.6)</text>
+
+  <!-- Zone 3: LAN Access & Edge Node -->
+  <rect x="160" y="498" width="1000" height="132" rx="10" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="174" y="516" font-size="11.5" font-weight="700" fill="#075985">LAN Access &amp; Edge Node Zone (二层交换接入 · 无线 AP · 边缘存储)</text>
+
+  <!-- Zone 4: LAN Endpoints & Hosts -->
+  <rect x="160" y="672" width="1000" height="140" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.4" stroke-dasharray="6 4"/>
+
+  <!-- Orthogonal Links (drawn beneath icons & pills) -->
+  <!-- Zone 1 horizontal WAN links -->
+  <polyline points="342,130 634,130" fill="none" stroke="#0369A1" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="686,130 978,130" fill="none" stroke="#0369A1" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- WAN Uplink: ISP -> main-gw -->
+  <polyline points="660,198 660,282" fill="none" stroke="#0369A1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Internal Control Plane Distribution Bus (main-gw -> 4 module cards) -->
+  <line x1="660" y1="352" x2="660" y2="364" stroke="#93C5FD" stroke-width="1.8"/>
+  <line x1="297" y1="364" x2="1023" y2="364" stroke="#93C5FD" stroke-width="1.8"/>
+  <line x1="297" y1="364" x2="297" y2="374" stroke="#93C5FD" stroke-width="1.8"/>
+  <line x1="539" y1="364" x2="539" y2="374" stroke="#93C5FD" stroke-width="1.8"/>
+  <line x1="781" y1="364" x2="781" y2="374" stroke="#93C5FD" stroke-width="1.8"/>
+  <line x1="1023" y1="364" x2="1023" y2="374" stroke="#93C5FD" stroke-width="1.8"/>
+
+  <!-- LAN Trunk Link: main-gw -> lan-bridge -->
+  <polyline points="660,456 660,536" fill="none" stroke="#334155" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Access Links: lan-bridge -> Endpoints -->
+  <polyline points="634,550 320,550 320,708" fill="none" stroke="#0284C7" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3"/>
+  <polyline points="660,620 660,708" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="686,550 1000,550 1000,705" fill="none" stroke="#334155" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Left Corridor: EasyTier Encrypted Overlay Tunnel -->
+  <polyline points="298,130 82,130 82,408 183,408" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 4"/>
+
+  <!-- Right Corridor: WOL UDP 9 Magic Packet Path -->
+  <polyline points="684,296 1238,296 1238,726 1021,726" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 4" marker-end="url(#arrow-amber)"/>
+
+  <!-- Zone 4 Header (drawn above vertical access line with subtle halo) -->
+  <rect x="170" y="677" width="396" height="18" rx="3" fill="#F8FAFC"/>
+  <text x="174" y="690" font-size="11.5" font-weight="700" fill="#334155">LAN Endpoints &amp; Hosts (双栈终端 · RFC 1918 + ULA + SLAAC /64)</text>
+
+  <!-- Zone 1 Nodes -->
+  <use href="#icon-pc" x="320" y="130"/>
+  <rect x="220" y="155" width="200" height="46" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="320" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">远程运维终端 (Overlay Peer)</text>
+  <text x="320" y="183" text-anchor="middle" font-size="10.2" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#475569">EasyTier 虚拟组网端</text>
+  <text x="320" y="197" text-anchor="middle" font-size="10.0" font-weight="600" fill="#047857">管理面零公网端口暴露</text>
+
+  <use href="#icon-isp-cloud" x="660" y="130"/>
+  <rect x="560" y="155" width="200" height="46" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="660" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">ISP PPPoE 双栈接入</text>
+  <text x="660" y="183" text-anchor="middle" font-size="10.2" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#475569">IPv4 动态公网 · IPv6 /56 PD</text>
+  <text x="660" y="197" text-anchor="middle" font-size="10.0" font-weight="600" fill="#0369A1">2001:db8:5f32:b600::/56</text>
+
+  <use href="#icon-pc" x="1000" y="130"/>
+  <rect x="895" y="155" width="210" height="46" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="1000" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">外网访客与唤醒端</text>
+  <text x="1000" y="183" text-anchor="middle" font-size="10.2" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#475569">*.home.example.com (v4/v6)</text>
+  <text x="1000" y="197" text-anchor="middle" font-size="10.0" font-weight="600" fill="#1E40AF">HTTPS 反代访问 · UDP 9 唤醒</text>
+
+  <!-- Zone 2: main-gw & 4 Control Plane Modules -->
+  <use href="#icon-router" x="660" y="296"/>
+  <rect x="492" y="316" width="336" height="36" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="660" y="330" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">main-gw 主网关 (x86 OpenWrt)</text>
+  <text x="660" y="345" text-anchor="middle" font-size="10.2" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#475569">LAN: 192.168.100.1/24 · ULA: fd00:db8:100::1/64</text>
+
+  <!-- Card 1: EasyTier Overlay -->
+  <rect x="183" y="374" width="228" height="68" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.3" filter="url(#card-shadow)"/>
+  <text x="297" y="394" text-anchor="middle" font-size="12.0" font-weight="700" fill="#065F46">EasyTier Overlay 节点</text>
+  <text x="297" y="412" text-anchor="middle" font-size="10.2" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#047857">P2P / 中继加密虚拟组网</text>
+  <text x="297" y="429" text-anchor="middle" font-size="10.0" font-weight="600" fill="#334155">内网 SSH / 管理后台安全直连</text>
+
+  <!-- Card 2: fw4 / nftables -->
+  <rect x="425" y="374" width="228" height="68" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3" filter="url(#card-shadow)"/>
+  <text x="539" y="394" text-anchor="middle" font-size="12.0" font-weight="700" fill="#991B1B">fw4 / nftables 状态防火墙</text>
+  <text x="539" y="412" text-anchor="middle" font-size="10.2" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#B91C1C">conntrack · WAN 默认 REJECT</text>
+  <text x="539" y="429" text-anchor="middle" font-size="10.0" font-weight="600" fill="#334155">控制面与数据面安全边界隔离</text>
+
+  <!-- Card 3: dnsmasq Split DNS -->
+  <rect x="667" y="374" width="228" height="68" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" filter="url(#card-shadow)"/>
+  <text x="781" y="394" text-anchor="middle" font-size="12.0" font-weight="700" fill="#1E40AF">dnsmasq Split DNS</text>
+  <text x="781" y="412" text-anchor="middle" font-size="10.2" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#1D4ED8">*.home.example.com → .1 / ::1</text>
+  <text x="781" y="429" text-anchor="middle" font-size="10.0" font-weight="600" fill="#334155">ULA RA 协同 · 替代 NAT 回流</text>
+
+  <!-- Card 4: HTTPS Reverse Proxy -->
+  <rect x="909" y="374" width="228" height="68" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.3" filter="url(#card-shadow)"/>
+  <text x="1023" y="394" text-anchor="middle" font-size="12.0" font-weight="700" fill="#5B21B6">统一 HTTPS 反向代理</text>
+  <text x="1023" y="412" text-anchor="middle" font-size="10.2" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#6D28D9">TLS 终结 · 保留 Host/Origin</text>
+  <text x="1023" y="429" text-anchor="middle" font-size="10.0" font-weight="600" fill="#334155">IP 黑白名单 · 真实源 IP 透传</text>
+
+  <!-- Zone 3: lan-bridge -->
+  <use href="#icon-l2-switch" x="660" y="550"/>
+  <rect x="510" y="572" width="300" height="48" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="660" y="586" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">lan-bridge 旁路接入节点 (ARM QWRT)</text>
+  <text x="660" y="601" text-anchor="middle" font-size="10.2" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#475569">192.168.100.188/24 · fd00:db8:100::/64</text>
+  <text x="660" y="615" text-anchor="middle" font-size="10.0" font-weight="600" fill="#0369A1">千兆交换接入 · Wi-Fi AP · 边缘存储 / WebDAV</text>
+
+  <!-- Zone 4: Endpoints -->
+  <use href="#icon-wifi-client" x="320" y="726"/>
+  <rect x="210" y="752" width="220" height="48" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="320" y="766" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">无线与物联网终端</text>
+  <text x="320" y="781" text-anchor="middle" font-size="10.2" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#475569">DHCPv4 + SLAAC (ULA + PD)</text>
+  <text x="320" y="795" text-anchor="middle" font-size="10.0" font-weight="600" fill="#0284C7">经 lan-bridge 接入 · 受控出站</text>
+
+  <use href="#icon-pc" x="660" y="726"/>
+  <rect x="545" y="752" width="230" height="48" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="660" y="766" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">内网管理与桌面终端</text>
+  <text x="660" y="781" text-anchor="middle" font-size="10.2" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#475569">Split DNS → *.home.example.com</text>
+  <text x="660" y="795" text-anchor="middle" font-size="10.0" font-weight="600" fill="#1E40AF">零 NAT 回流 · 保留真实源 IP</text>
+
+  <use href="#icon-server" x="1000" y="726"/>
+  <rect x="885" y="752" width="230" height="48" rx="4" fill="#FFFFFF" fill-opacity="0.92"/>
+  <text x="1000" y="766" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">有线终端与 WOL 主机</text>
+  <text x="1000" y="781" text-anchor="middle" font-size="10.2" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#475569">192.168.100.x · IPv6 双栈</text>
+  <text x="1000" y="795" text-anchor="middle" font-size="10.0" font-weight="600" fill="#B45309">千兆 PHY 链路 · 支持 UDP 9 唤醒</text>
+
+  <!-- Link Label Pills -->
+  <!-- Zone 1 Pills -->
+  <rect x="430" y="118" width="116" height="24" rx="5" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.2"/>
+  <text x="488" y="133.5" text-anchor="middle" font-size="10.2" font-weight="700" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#075985">公网 Underlay</text>
+
+  <rect x="752" y="118" width="160" height="24" rx="5" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.2"/>
+  <text x="832" y="133.5" text-anchor="middle" font-size="10.2" font-weight="700" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#075985">HTTPS (443) / UDP 9</text>
+
+  <!-- WAN Uplink Pill -->
+  <rect x="520" y="217" width="280" height="24" rx="5" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.2"/>
+  <text x="660" y="232.5" text-anchor="middle" font-size="10.2" font-weight="700" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#075985">WAN (pppoe-wan) · IPv4 NAT + IPv6 /56 PD</text>
+
+  <!-- LAN Trunk Pill -->
+  <rect x="480" y="465" width="360" height="24" rx="5" fill="#FFFFFF" stroke="#334155" stroke-width="1.2"/>
+  <text x="660" y="480.5" text-anchor="middle" font-size="10.2" font-weight="700" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#1E293B">LAN 双栈互联 · 192.168.100.0/24 + fd00:db8:100::/64</text>
+
+  <!-- Access Link Pills -->
+  <rect x="408" y="538" width="128" height="24" rx="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.2"/>
+  <text x="472" y="553.5" text-anchor="middle" font-size="10.2" font-weight="700" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#0369A1">Wi-Fi 无线接入</text>
+
+  <rect x="600" y="639" width="120" height="24" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="660" y="654.5" text-anchor="middle" font-size="10.2" font-weight="700" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#1E293B">千兆有线接入</text>
+
+  <rect x="768" y="538" width="164" height="24" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="850" y="553.5" text-anchor="middle" font-size="10.2" font-weight="700" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#1E293B">千兆有线交换口 (L1/L2)</text>
+
+  <!-- Left Corridor Overlay Badge -->
+  <use href="#icon-lock" x="82" y="246"/>
+  <rect x="13" y="266" width="138" height="38" rx="5" fill="#FFFFFF" stroke="#059669" stroke-width="1.3"/>
+  <text x="82" y="281.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">EasyTier Overlay</text>
+  <text x="82" y="295.5" text-anchor="middle" font-size="10.0" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#334155">端到端加密隧道</text>
+
+  <!-- Right Corridor WOL Badge -->
+  <rect x="1169" y="546" width="138" height="38" rx="5" fill="#FFFFFF" stroke="#D97706" stroke-width="1.3"/>
+  <text x="1238" y="561.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">WOL UDP 9 唤醒</text>
+  <text x="1238" y="575.5" text-anchor="middle" font-size="10.0" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#334155">广播 .255 / 静态 ARP</text>
+
+  <!-- Bottom Legend Bar -->
+  <rect x="24" y="830" width="1272" height="38" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="42" y="853" font-size="11" font-weight="700" fill="#334155">图例 Legend:</text>
+
+  <line x1="132" y1="849" x2="162" y2="849" stroke="#0369A1" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="170" y="853" font-size="11" fill="#334155">WAN / ISP 双栈链路</text>
+
+  <line x1="330" y1="849" x2="360" y2="849" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="368" y="853" font-size="11" fill="#334155">LAN 有线二/三层链路</text>
+
+  <line x1="538" y1="849" x2="568" y2="849" stroke="#0284C7" stroke-width="2.0" stroke-dasharray="5 3" stroke-linecap="round"/>
+  <text x="576" y="853" font-size="11" fill="#334155">Wi-Fi 无线接入</text>
+
+  <line x1="704" y1="849" x2="740" y2="849" stroke="#059669" stroke-width="2.6" stroke-dasharray="6 3" stroke-linecap="round"/>
+  <rect x="717" y="844.5" width="10" height="7.5" rx="1.5" fill="#059669"/>
+  <path d="M719.2,844.5 L719.2,842.2 A2.8,2.8 0 0,1 724.8,842.2 L724.8,844.5" fill="none" stroke="#059669" stroke-width="1.4"/>
+  <text x="748" y="853" font-size="11" fill="#334155">EasyTier 加密隧道</text>
+
+  <line x1="896" y1="849" x2="930" y2="849" stroke="#D97706" stroke-width="2.4" stroke-dasharray="6 3" stroke-linecap="round" marker-end="url(#arrow-amber)"/>
+  <text x="940" y="853" font-size="11" fill="#334155">WOL UDP 9 广播 / 静态 ARP 唤醒</text>
+</svg>

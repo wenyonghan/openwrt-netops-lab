@@ -12,12 +12,7 @@
 
 ## 网络拓扑概览
 
-```mermaid
-flowchart LR
-    ISP["ISP PPPoE 双栈<br/>IPv4 + IPv6 /56 PD"] --> MainGW["main-gw (x86 OpenWrt)<br/>fw4/nftables · Split DNS · 反向代理 · Overlay"]
-    MainGW -->|"LAN 双栈 (RFC 1918 + ULA)"| LanBridge["lan-bridge (ARM QWRT)<br/>有线/无线接入 · 边缘服务"]
-    LanBridge --> Clients["LAN 终端与 WOL 主机"]
-```
+![OpenWrt 双路由 IPv4/IPv6 双栈边缘网络拓扑](./topology/network-topology.svg)
 
 ---
 
