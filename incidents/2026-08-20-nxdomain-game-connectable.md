@@ -48,7 +48,7 @@ curl -s "https://dns.alidns.com/resolve?name=ipv6.game.example.net&type=AAAA"
 |---|---|---|
 | 权威 NS | `ns1.dns-provider.example.net` / `ns2.dns-provider.example.net`（云解析权威节点） | 4 个子域直查 `A`/`AAAA` 均返回 `NXDOMAIN` |
 | Zone Serial | 云解析多权威节点 | 共存在 `2026011209` / `2026052809` / `2026060413` 三个版本，但 SRV 记录全节点一致 |
-| 根域与 `www` | `game.example.net` / `www.game.example.net` | 仅存在 `AAAA` 记录（无 `A`），指向宽带动态前缀 `2001:db8:5f32:b600::/56` |
+| 根域与 `www` | `game.example.net` / `www.game.example.net` | 仅存在 `AAAA` 记录（无 `A`），指向宽带动态前缀 `240e:390:4a80:c100::/60` |
 | 公共递归 DNS | `223.5.5.5`、`119.29.29.29`、`8.8.8.8`、`1.1.1.1`、`114.114.114.114`、`180.76.76.76`（百度）、`198.51.100.53`（本地运营商递归 DNS 示例） | 全部返回 `NXDOMAIN` |
 | DoH 与本地网关 | 阿里 DoH（`dns.alidns.com`）、路由器 `dnsmasq`（`192.168.100.1`） | DoH 返回 `Status: 3`（即 `NXDOMAIN`），`dnsmasq` 返回 `NXDOMAIN` |
 
@@ -79,7 +79,7 @@ _minecraft._tcp.ipv4.game.example.net  SRV service location:
 
 | 游戏内地址 | SRV 目标（`_minecraft._tcp.<地址>`） | 最终解析入口 |
 |---|---|---|
-| `ipv6.game.example.net`（v6 主服） | `www.game.example.net` : `25565` | `2001:db8:5f32:b600::10`（远端宽带 IPv6 直连） |
+| `ipv6.game.example.net`（v6 主服） | `www.game.example.net` : `25565` | `240e:390:4a80:c100::10`（远端宽带 IPv6 直连） |
 | `ipv6m.game.example.net`（v6 镜像） | `www.game.example.net` : `25564` | 同上远端 IPv6，不同监听端口 |
 | `ipv4.game.example.net`（v4 主服） | `tunnel.example.net` : `33815` | `198.51.100.95`（FRP 公网隧道节点示例） |
 | `ipv4m.game.example.net`（v4 镜像） | `tunnel.example.net` : `62023` | `tunnel.example.net`（FRP 公网隧道） |
@@ -95,7 +95,7 @@ _minecraft._tcp.ipv4.game.example.net  SRV service location:
 使用 PowerShell 执行端到端端口连通性验证：
 
 ```powershell
-Test-NetConnection -ComputerName 2001:db8:5f32:b600::10 -Port 25565 -WarningAction SilentlyContinue | Select-Object RemoteAddress,TcpTestSucceeded
+Test-NetConnection -ComputerName 240e:390:4a80:c100::10 -Port 25565 -WarningAction SilentlyContinue | Select-Object RemoteAddress,TcpTestSucceeded
 Test-NetConnection -ComputerName www.game.example.net -Port 25564 -WarningAction SilentlyContinue | Select-Object RemoteAddress,TcpTestSucceeded
 Test-NetConnection -ComputerName tunnel.example.net -Port 33815 -WarningAction SilentlyContinue | Select-Object RemoteAddress,TcpTestSucceeded
 Test-NetConnection -ComputerName tunnel.example.net -Port 62023 -WarningAction SilentlyContinue | Select-Object RemoteAddress,TcpTestSucceeded
@@ -109,11 +109,11 @@ Test-NetConnection -ComputerName 203.0.113.173 -Port 25565 -WarningAction Silent
 该方案将「玩家记忆的地址」与「实际承载流量的后端入口」彻底解耦，并按协议栈将 IPv4 与 IPv6 流量分流至不同承载通道：
 
 1. **客户端 SRV 回退行为**：`nslookup`、浏览器、`ping` 等常规工具默认仅查询 `A` / `AAAA` 记录，面对无主机记录的子域必然得到 `NXDOMAIN`。而 Minecraft `1.20.2+` 客户端内置标准服务发现逻辑——当目标域名的 `A` / `AAAA` 查询失败后，自动拼接 `_minecraft._tcp.<域名>` 发起 SRV 查询，再根据返回的 `target` 与 `port` 解析真实 IP 并建立 TCP 连接。
-2. **双栈分流与 DDNS 解耦**：IPv6 玩家经由 `www.game.example.net` 的 `AAAA` 记录直连服务器宽带公网 IPv6（动态前缀 `2001:db8:5f32:b600::/56` 由远端 DDNS 持续刷新）；IPv4 玩家经由 `tunnel.example.net` 进入 FRP 隧道节点 `198.51.100.95`。后端服务器迁移或更换隧道端口时，管理员只需修改一条 SRV 记录，玩家侧域名永久不变。
+2. **双栈分流与 DDNS 解耦**：IPv6 玩家经由 `www.game.example.net` 的 `AAAA` 记录直连服务器宽带公网 IPv6（动态前缀 `240e:390:4a80:c100::/60` 由远端 DDNS 持续刷新）；IPv4 玩家经由 `tunnel.example.net` 进入 FRP 隧道节点 `198.51.100.95`。后端服务器迁移或更换隧道端口时，管理员只需修改一条 SRV 记录，玩家侧域名永久不变。
 
 ```text
 双栈流量路由架构：
-  IPv6 玩家 ──> ipv6.game.example.net ──(A/AAAA NXDOMAIN)──> SRV 回退 ──> www.game.example.net:25565 ──AAAA──> 2001:db8:5f32:b600::10（远端宽带 IPv6 直连）
+  IPv6 玩家 ──> ipv6.game.example.net ──(A/AAAA NXDOMAIN)──> SRV 回退 ──> www.game.example.net:25565 ──AAAA──> 240e:390:4a80:c100::10（远端宽带 IPv6 直连）
   IPv4 玩家 ──> ipv4.game.example.net ──(A/AAAA NXDOMAIN)──> SRV 回退 ──> tunnel.example.net:33815   ──A────> 198.51.100.95（FRP 公网隧道）
 
 客户端单次解析决策流：
@@ -125,7 +125,7 @@ Test-NetConnection -ComputerName 203.0.113.173 -Port 25565 -WarningAction Silent
                    │
                    └─> 命中 SRV ──> target = www.game.example.net, port = 25565
                             │
-                            └─> 解析 www.game.example.net AAAA ──> 2001:db8:5f32:b600::10 ──> TCP 建连成功
+                            └─> 解析 www.game.example.net AAAA ──> 240e:390:4a80:c100::10 ──> TCP 建连成功
 ```
 
 ## 处理方案
@@ -148,7 +148,7 @@ Test-NetConnection -ComputerName 203.0.113.173 -Port 25565 -WarningAction Silent
 
 | 目标地址 | 本体 `A`/`AAAA` | SRV 记录解析目标 | 端到端 TCP 探测 | 实测结论 |
 |---|---|---|---|---|
-| `ipv6.game.example.net` | `NXDOMAIN` | `www.game.example.net:25565` | `2001:db8:5f32:b600::10:25565` (`True`) | 正常（v6 主服进服可用） |
+| `ipv6.game.example.net` | `NXDOMAIN` | `www.game.example.net:25565` | `240e:390:4a80:c100::10:25565` (`True`) | 正常（v6 主服进服可用） |
 | `ipv6m.game.example.net` | `NXDOMAIN` | `www.game.example.net:25564` | `www.game.example.net:25564` (`True`) | 正常（v6 镜像进服可用） |
 | `ipv4.game.example.net` | `NXDOMAIN` | `tunnel.example.net:33815` | `tunnel.example.net:33815` (`True`) | 正常（v4 主服进服可用） |
 | `ipv4m.game.example.net` | `NXDOMAIN` | `tunnel.example.net:62023` | `tunnel.example.net:62023` (`True`) | 正常（v4 镜像进服可用） |

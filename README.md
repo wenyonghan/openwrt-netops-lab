@@ -43,7 +43,7 @@
 | **IPv6 状态防火墙与穿透** | 无 NAT 环境下 `conntrack` 入站默认阻断机制；对比 UDP Hole Punching、Overlay 与中继方案 | [stateful-firewall.md](./principles/stateful-firewall.md) |
 | **长连接与长连接隧道** | Keep-Alive 心跳周期与 CGNAT/防火墙会话老化时间匹配原则，规避反向隧道假死 | [persistent-connection-and-tunnel.md](./principles/persistent-connection-and-tunnel.md) |
 | **UPnP 与手动端口转发** | 明确 IGD 与手动 DNAT 在 `nftables` 层等效性，划定设备与端口 ACL 最小权限边界 | [upnp-vs-port-forwarding.md](./principles/upnp-vs-port-forwarding.md) |
-| **WOL 端口转发与 ARP 老化** | 解释关机后 ARP 老化导致单播唤醒失败机理，给出广播投递与静态 `permanent` 邻居表方案 | [wol-wan-udp9-firewall.md](./principles/wol-wan-udp9-firewall.md) |
+| **WOL 端口转发与 ARP 老化** | 解释关机后 ARP 老化导致单播唤醒失败机理与 `.255`/静态邻居表方案（现网已演进为 Lucky 内置 WOL 网关代发） | [wol-wan-udp9-firewall.md](./principles/wol-wan-udp9-firewall.md) |
 
 ---
 
@@ -51,5 +51,5 @@
 
 为确保开源安全且符合网络工程文档规范，本仓库对所有生产环境标识进行了标准化脱敏处理：
 - **域名**：遵循 **RFC 2606**，统一替换为 `home.example.com`、`game.example.net`、`tunnel.example.net` 等保留示例域名。
-- **公网 IP**：遵循 **RFC 5737**（IPv4：`198.51.100.0/24`、`203.0.113.0/24`）与 **RFC 3849**（IPv6：`2001:db8::/32`），不保留任何真实宽带公网地址。
-- **内网 ULA 与硬件标识**：去除包含真实网卡 EUI-64 MAC 的 ULA 前缀，统一使用脱敏前缀 `fd00:db8:100::/64` 与 **RFC 7042** 示例 MAC；真实管理/反代端口与私有容器业务已剥离。
+- **公网 IP 与入口收敛**：IPv4 遵循 **RFC 5737**（`198.51.100.0/24`、`203.0.113.0/24`）；IPv6 GUA 动态前缀采用随机生成的 `240e:` `/60` 示例前缀（`240e:390:4a80:c100::/60`），不保留任何真实宽带公网地址；网关公网入口统一收敛于 Lucky `HTTPS (TCP 444)` / `QUIC (UDP 444)`。
+- **内网 ULA / LLA 与硬件标识**：去除包含真实网卡 EUI-64 MAC 的 ULA 前缀，统一使用脱敏 ULA 前缀 `fd00:db8:100::/64`、链路本地 `fe80::/64` 与 **RFC 7042** 示例 MAC；真实管理/反代端口与私有容器业务已剥离。
