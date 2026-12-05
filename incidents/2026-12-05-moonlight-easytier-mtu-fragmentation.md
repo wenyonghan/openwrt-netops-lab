@@ -64,6 +64,8 @@ nft list chain inet fw4 input_wan | grep 11010
 
 ## 根因机理
 
+![Moonlight 跨 EasyTier Overlay 隧道 MTU 链路与分片演进拓扑](../topology/moonlight-easytier-mtu.svg)
+
 1. **私网目标误触发 LAN 大包策略**：`10.126.126.3` 属于 RFC 1918 私网地址段，Moonlight 将其判定为局域网串流并读取物理网卡 `Interface MTU: 1492`，按默认 **`1392` 字节**视频包长向 Sunshine 发起 RTSP 协商。
 2. **Overlay TUN MTU 失配引发持续 IP 分片**：单个视频 UDP 包载荷 `1392B` 加上外层 IP/UDP/RTP 及加密开销（合计约 `108B`）后总长接近 `1500B`，显著超出 `et_tun0` 的 **`1340B`** MTU 上限，导致每一个全尺寸视频数据包在进入隧道前就被强制分片。
 3. **分片放大效应与协议选择**：

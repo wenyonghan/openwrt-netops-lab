@@ -1,0 +1,306 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 960" width="1320" height="960" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif">
+  <defs>
+    <filter id="card-shadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.10"/>
+    </filter>
+
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#D97706"/>
+    </marker>
+
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/>
+    </marker>
+
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#DC2626"/>
+    </marker>
+
+    <!-- ISP Dual-Stack Cloud Icon -->
+    <g id="icon-isp-cloud" filter="url(#card-shadow)">
+      <path d="M-23,14 L23,14 A12,12 0 0,0 25,-9 A16,16 0 0,0 -7,-16 A13,13 0 0,0 -24,-4 A10,10 0 0,0 -23,14 Z"
+            fill="#E0F2FE" stroke="#0369A1" stroke-width="1.6"/>
+      <text x="1" y="4.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#075985">P2P</text>
+    </g>
+
+    <!-- Core Gateway Router Icon (Classic blue cylindrical puck with 4-way arrows + GW badge) -->
+    <g id="icon-router" filter="url(#card-shadow)">
+      <path d="M-24,-4 L-24,10 A24,10 0 0,0 24,10 L24,-4 Z" fill="#1E40AF" stroke="#1E3A8A" stroke-width="1.3"/>
+      <ellipse cx="0" cy="-4" rx="24" ry="10.5" fill="#2563EB" stroke="#1E3A8A" stroke-width="1.3"/>
+      <path d="M-12,-8 L12,0 M-12,0 L12,-8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+      <polygon points="14,1 8,2 11,-2.5" fill="#FFFFFF"/>
+      <polygon points="-14,-9 -8,-10 -11,-5.5" fill="#FFFFFF"/>
+      <polygon points="14,-9 8,-10 11,-5.5" fill="#FFFFFF"/>
+      <polygon points="-14,1 -8,2 -11,-2.5" fill="#FFFFFF"/>
+      <rect x="7" y="7" width="21" height="11" rx="3" fill="#0F172A"/>
+      <text x="17.5" y="15.2" text-anchor="middle" font-size="7.2" font-weight="700" fill="#FFFFFF">GW</text>
+    </g>
+
+    <!-- Server / Host Icon -->
+    <g id="icon-server" filter="url(#card-shadow)">
+      <rect x="-16" y="-21" width="32" height="42" rx="3" fill="#334155" stroke="#0F172A" stroke-width="1.3"/>
+      <rect x="-11" y="-16" width="22" height="6" rx="1.5" fill="#1E293B" stroke="#64748B" stroke-width="0.8"/>
+      <rect x="-11" y="-7" width="22" height="6" rx="1.5" fill="#1E293B" stroke="#64748B" stroke-width="0.8"/>
+      <rect x="-11" y="2" width="22" height="6" rx="1.5" fill="#1E293B" stroke="#64748B" stroke-width="0.8"/>
+      <circle cx="-7" cy="14" r="2" fill="#10B981"/>
+      <circle cx="-1" cy="14" r="2" fill="#38BDF8"/>
+    </g>
+
+    <!-- PC Endpoint Icon -->
+    <g id="icon-pc" filter="url(#card-shadow)">
+      <rect x="-22" y="-18" width="44" height="28" rx="3" fill="#334155" stroke="#0F172A" stroke-width="1.3"/>
+      <rect x="-18" y="-14" width="36" height="20" rx="1.5" fill="#E0F2FE"/>
+      <path d="M-12,-4 L-4,-8 L4,-2 L12,-9" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-4" y="10" width="8" height="6" fill="#475569"/>
+      <rect x="-14" y="16" width="28" height="4" rx="1.5" fill="#334155"/>
+    </g>
+
+    <!-- Emerald Padlock Icon -->
+    <g id="icon-lock">
+      <circle cx="0" cy="1" r="11" fill="#ECFDF5" stroke="#059669" stroke-width="1.3"/>
+      <rect x="-5" y="-1" width="10" height="7.5" rx="1.5" fill="#059669"/>
+      <path d="M-3,-1 L-3,-3.5 A3,3 0 0,1 3,-3.5 L3,-1" fill="none" stroke="#059669" stroke-width="1.5"/>
+      <circle cx="0" cy="2.8" r="1" fill="#FFFFFF"/>
+    </g>
+  </defs>
+
+  <!-- Outer Canvas & Header -->
+  <rect x="1" y="1" width="1318" height="958" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <path d="M1,15 A14,14 0 0,1 15,1 L1305,1 A14,14 0 0,1 1319,15 L1319,64 L1,64 Z" fill="#F8FAFC"/>
+  <line x1="1" y1="64" x2="1319" y2="64" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="26" y="30" font-size="17" font-weight="800" fill="#0F172A">Moonlight 跨 EasyTier Overlay 隧道 MTU 链路与分片演进拓扑</text>
+  <text x="26" y="49" font-size="11.5" fill="#475569">openwrt-netops-lab | 逐跳接口 MTU (1500 → 1340 → 1492 → 1340) · RTSP 握手误判机理 · packetsize 1392B 分片 vs 1200B 零分片对比</text>
+
+  <!-- ==================== SECTION 1: TOPOLOGY & PER-HOP MTU ==================== -->
+  <rect x="24" y="78" width="1272" height="392" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="40" y="99" font-size="12" font-weight="700" fill="#1E293B">一、端到端串流路径与逐跳接口 MTU（控制面握手方向 vs 视频 UDP 数据面方向）</text>
+
+  <!-- 4 Column Containers (y=114..384) -->
+  <!-- Col 1: x=42..308 (w=266, cx=175) -->
+  <rect x="42" y="114" width="266" height="270" rx="9" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.3" stroke-dasharray="5 3"/>
+  <text x="175" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="#075985">LAN 客户端 (Moonlight V+)</text>
+
+  <!-- Col 2: x=358..652 (w=294, cx=505) -->
+  <rect x="358" y="114" width="294" height="270" rx="9" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="5 3"/>
+  <text x="505" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="#1E40AF">主网关 main-gw (OpenWrt + EasyTier)</text>
+
+  <!-- Col 3: x=702..968 (w=266, cx=835) -->
+  <rect x="702" y="114" width="266" height="270" rx="9" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3" stroke-dasharray="5 3"/>
+  <text x="835" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">公网 Underlay (双栈 P2P 裸 UDP)</text>
+
+  <!-- Col 4: x=1018..1272 (w=254, cx=1145) -->
+  <rect x="1018" y="114" width="254" height="270" rx="9" fill="#ECFDF5" stroke="#059669" stroke-width="1.3" stroke-dasharray="5 3"/>
+  <text x="1145" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="#065F46">远端宿主机 (Sunshine + EasyTier)</text>
+
+  <!-- Horizontal Topology Links Between Column Borders (y=168) -->
+  <line x1="308" y1="168" x2="358" y2="168" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="311" y="142" width="44" height="19" rx="4" fill="#FFFFFF" stroke="#334155" stroke-width="1.0"/>
+  <text x="333" y="155" text-anchor="middle" font-size="9.5" font-weight="700" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#1E293B">1500</text>
+
+  <line x1="652" y1="168" x2="702" y2="168" stroke="#0369A1" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="655" y="142" width="44" height="19" rx="4" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.0"/>
+  <text x="677" y="155" text-anchor="middle" font-size="9.5" font-weight="700" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#075985">1492</text>
+
+  <line x1="968" y1="168" x2="1018" y2="168" stroke="#059669" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 3"/>
+  <rect x="971" y="142" width="44" height="19" rx="4" fill="#FFFFFF" stroke="#059669" stroke-width="1.0"/>
+  <text x="993" y="155" text-anchor="middle" font-size="9.5" font-weight="700" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#047857">P2P</text>
+
+  <!-- Col 1 Content -->
+  <use href="#icon-pc" x="175" y="168"/>
+  <rect x="54" y="196" width="242" height="54" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#BAE6FD" stroke-width="1"/>
+  <text x="175" y="213" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">lan-client (Windows)</text>
+  <text x="175" y="229" text-anchor="middle" font-size="10" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#475569">192.168.100.182/24</text>
+  <text x="175" y="243" text-anchor="middle" font-size="10" font-weight="600" fill="#0369A1">Moonlight V+ 6.5.11</text>
+
+  <rect x="54" y="258" width="242" height="32" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="175" y="278" text-anchor="middle" font-size="10" font-weight="600" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#1E293B">物理以太网口: MTU 1500B</text>
+
+  <rect x="54" y="296" width="242" height="32" rx="5" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="175" y="316" text-anchor="middle" font-size="10" font-weight="600" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#1D4ED8">日志感知: Interface MTU 1492</text>
+
+  <rect x="54" y="334" width="242" height="38" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+  <text x="175" y="350" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">无本地 TUN 网卡</text>
+  <text x="175" y="364" text-anchor="middle" font-size="9.5" font-weight="600" fill="#92400E">10.126.126.3 私网误判为 LAN</text>
+
+  <!-- Col 2 Content -->
+  <use href="#icon-router" x="505" y="168"/>
+  <rect x="372" y="196" width="266" height="44" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="505" y="213" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">main-gw (iStoreOS 24.10)</text>
+  <text x="505" y="230" text-anchor="middle" font-size="10" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#475569">br-lan .1 | et_tun0 10.126.126.1</text>
+
+  <rect x="372" y="248" width="266" height="32" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="505" y="268" text-anchor="middle" font-size="10" font-weight="600" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#1E293B">br-lan (LAN): MTU 1500B</text>
+
+  <rect x="372" y="286" width="266" height="44" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="505" y="304" text-anchor="middle" font-size="10.5" font-weight="800" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#991B1B">et_tun0 (TUN): MTU 1340B ★瓶颈</text>
+  <text x="505" y="321" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B91C1C">配置 mtu=1360 → 内核生效 1340B</text>
+
+  <rect x="372" y="336" width="266" height="38" rx="5" fill="#FFFFFF" stroke="#0369A1" stroke-width="1"/>
+  <text x="505" y="352" text-anchor="middle" font-size="10" font-weight="700" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#075985">pppoe-wan (WAN): MTU 1492B</text>
+  <text x="505" y="366" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0369A1">双栈 UDP/TCP 11010 直通放行</text>
+
+  <!-- Col 3 Content -->
+  <use href="#icon-isp-cloud" x="835" y="168"/>
+  <rect x="714" y="196" width="242" height="54" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="835" y="213" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">ISP PPPoE → 公网直连 P2P</text>
+  <text x="835" y="229" text-anchor="middle" font-size="9.8" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#475569">UDP 11010 主力 · TCP 11010 兜底</text>
+  <text x="835" y="243" text-anchor="middle" font-size="9.8" font-weight="600" fill="#047857">RTT ~13.05 ms · 空载 0.0% 丢包</text>
+
+  <rect x="714" y="258" width="242" height="32" rx="5" fill="#FFFFFF" stroke="#0369A1" stroke-width="1"/>
+  <text x="835" y="278" text-anchor="middle" font-size="10" font-weight="600" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#075985">外层路径上限: PPPoE 1492B</text>
+
+  <rect x="714" y="296" width="242" height="32" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1"/>
+  <text x="835" y="316" text-anchor="middle" font-size="10" font-weight="600" fill="#065F46">裸 UDP 承载 · 最小封装头开销</text>
+
+  <rect x="714" y="334" width="242" height="38" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="835" y="350" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">避免外层公网二次分片</text>
+  <text x="835" y="364" text-anchor="middle" font-size="9.5" fill="#475569">单包穿透 NAT (NoPAT / PortRestricted)</text>
+
+  <!-- Col 4 Content -->
+  <use href="#icon-server" x="1145" y="168"/>
+  <rect x="1030" y="196" width="230" height="54" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#A7F3D0" stroke-width="1"/>
+  <text x="1145" y="213" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">remote-host (Windows)</text>
+  <text x="1145" y="229" text-anchor="middle" font-size="10" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#047857">10.126.126.3/24 (EasyTier)</text>
+  <text x="1145" y="243" text-anchor="middle" font-size="9.8" font-weight="600" fill="#334155">1920x1200@144Hz / 15 Mbps</text>
+
+  <rect x="1030" y="258" width="230" height="32" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3"/>
+  <text x="1145" y="278" text-anchor="middle" font-size="10" font-weight="700" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#991B1B">本机 EasyTier TUN: MTU 1340B</text>
+
+  <rect x="1030" y="296" width="230" height="32" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="1145" y="316" text-anchor="middle" font-size="10" font-weight="600" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#1E293B">外层出口: MTU ≤ 1492/1500B</text>
+
+  <rect x="1030" y="334" width="230" height="38" rx="5" fill="#FFFFFF" stroke="#059669" stroke-width="1"/>
+  <text x="1145" y="350" text-anchor="middle" font-size="10" font-weight="700" fill="#065F46">Sunshine 宿主机切片发包</text>
+  <text x="1145" y="364" text-anchor="middle" font-size="9.5" fill="#334155">严格遵循客户端 RTSP packetSize</text>
+
+  <!-- Control-Plane & Data-Plane Flow Corridors (y=408, y=444) -->
+  <!-- Control Plane: Left -> Right (Amber dashed) -->
+  <line x1="175" y1="408" x2="1141" y2="408" stroke="#D97706" stroke-width="2.2" stroke-dasharray="7 4" marker-end="url(#arrow-amber)"/>
+  <rect x="315" y="395" width="690" height="26" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+  <text x="660" y="412" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400E">控制面 RTSP 握手 (lan-client → remote-host)：按本地感知 1492 下发 x-nv-video[0].packetSize</text>
+
+  <!-- Data Plane: Right -> Left (Emerald solid) -->
+  <line x1="1145" y1="444" x2="179" y2="444" stroke="#059669" stroke-width="2.4" marker-end="url(#arrow-emerald)"/>
+  <rect x="290" y="431" width="740" height="26" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+  <text x="660" y="448" text-anchor="middle" font-size="10.2" font-weight="700" fill="#065F46">视频数据面 UDP 流 (remote-host → lan-client)：Sunshine 按协商值切片，途经 TUN 1340 → PPPoE 1492 → LAN 1500</text>
+
+  <!-- ==================== SECTION 2: BEFORE vs AFTER STAGES ==================== -->
+  <rect x="24" y="486" width="1272" height="410" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  <text x="40" y="507" font-size="12" font-weight="700" fill="#1E293B">二、视频数据面逐跳包长与 MTU 演变对比（流向：remote-host 发包 ◄── 公网 P2P ◄── main-gw ◄── lan-client 收包）</text>
+
+  <!-- Track A: Before Tuning (Faulty State, y=520..694) -->
+  <rect x="36" y="520" width="1248" height="174" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3"/>
+  <rect x="48" y="529" width="110" height="22" rx="4" fill="#DC2626"/>
+  <text x="103" y="544" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">调优前 · 故障态</text>
+  <text x="170" y="544" font-size="11" font-weight="700" fill="#991B1B">packetsize=0 (自动) → 协商 1392B 视频载荷 → 总长 ~1500B 超过 TUN MTU 1340 触发强制 IP 分片</text>
+
+  <!-- Track A Arrows (Right -> Left) -->
+  <line x1="1018" y1="620" x2="972" y2="620" stroke="#DC2626" stroke-width="2.4" marker-end="url(#arrow-red)"/>
+  <line x1="702" y1="620" x2="656" y2="620" stroke="#DC2626" stroke-width="2.4" marker-end="url(#arrow-red)"/>
+  <line x1="358" y1="620" x2="312" y2="620" stroke="#DC2626" stroke-width="2.4" marker-end="url(#arrow-red)"/>
+
+  <!-- Track A Card 4 (Col 4: x=1018..1272) -->
+  <rect x="1018" y="560" width="254" height="122" rx="7" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="1145" y="580" text-anchor="middle" font-size="11.2" font-weight="700" fill="#991B1B">① 远端发包入 TUN (1340B)</text>
+  <text x="1145" y="599" text-anchor="middle" font-size="10" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#334155">1392B 载荷 + ~108B 头 ≈ 1500B</text>
+  <rect x="1030" y="609" width="230" height="24" rx="5" fill="#FEE2E2" stroke="#DC2626" stroke-width="1"/>
+  <text x="1145" y="625" text-anchor="middle" font-size="9.8" font-weight="700" fill="#991B1B">1500B &gt; 1340B · 强制拆为 2 片</text>
+  <text x="1145" y="652" text-anchor="middle" font-size="9.8" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#475569">分片1: 1340B + 分片2: ~180B</text>
+  <text x="1145" y="670" text-anchor="middle" font-size="9.5" fill="#B91C1C">每帧高码率包均触发分片</text>
+
+  <!-- Track A Card 3 (Col 3: x=702..968) -->
+  <rect x="702" y="560" width="266" height="122" rx="7" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="835" y="580" text-anchor="middle" font-size="11.2" font-weight="700" fill="#991B1B">② 公网 P2P 双分片传输</text>
+  <text x="835" y="599" text-anchor="middle" font-size="10" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#334155">单个视频大包变 2 个外层 UDP 包</text>
+  <rect x="714" y="609" width="242" height="24" rx="5" fill="#FEE2E2" stroke="#DC2626" stroke-width="1"/>
+  <text x="835" y="625" text-anchor="middle" font-size="9.8" font-weight="700" fill="#991B1B">PPS 翻倍 · 任一片丢/乱序即作废</text>
+  <text x="835" y="652" text-anchor="middle" font-size="9.8" fill="#475569">分片1 (~1380B) + 分片2 (~220B)</text>
+  <text x="835" y="670" text-anchor="middle" font-size="9.5" fill="#B91C1C">高码率 I 帧期间突发丢包放大</text>
+
+  <!-- Track A Card 2 (Col 2: x=358..652) -->
+  <rect x="358" y="560" width="294" height="122" rx="7" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="505" y="580" text-anchor="middle" font-size="11.2" font-weight="700" fill="#991B1B">③ main-gw 解封装与分片重组</text>
+  <text x="505" y="599" text-anchor="middle" font-size="10" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#334155">pppoe-wan (1492) → et_tun0 (1340)</text>
+  <rect x="372" y="609" width="266" height="24" rx="5" fill="#FEE2E2" stroke="#DC2626" stroke-width="1"/>
+  <text x="505" y="625" text-anchor="middle" font-size="9.8" font-weight="700" fill="#991B1B">缺片即整包丢弃 · 无法转出 LAN</text>
+  <text x="505" y="652" text-anchor="middle" font-size="9.8" fill="#475569">重组成功才经 br-lan (1500) 转发</text>
+  <text x="505" y="670" text-anchor="middle" font-size="9.5" fill="#B91C1C">尾片丢失直接产生连续帧空洞</text>
+
+  <!-- Track A Card 1 (Col 1: x=42..308) -->
+  <rect x="42" y="560" width="266" height="122" rx="7" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="175" y="580" text-anchor="middle" font-size="11.2" font-weight="700" fill="#991B1B">④ lan-client 接收表现</text>
+  <text x="175" y="599" text-anchor="middle" font-size="10" fill="#334155">1492 感知误导协商，连续卡顿</text>
+  <rect x="54" y="609" width="242" height="24" rx="5" fill="#FEE2E2" stroke="#DC2626" stroke-width="1"/>
+  <text x="175" y="625" text-anchor="middle" font-size="9.8" font-weight="700" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#991B1B">Dropped 16–44 frames / 次</text>
+  <text x="175" y="652" text-anchor="middle" font-size="9.8" fill="#475569">音频序号跳变 (expected 7554→7624)</text>
+  <text x="175" y="670" text-anchor="middle" font-size="9.5" font-weight="600" fill="#B91C1C">ABR feedback failed: timed out</text>
+
+  <!-- Track B: After Tuning (Healthy State, y=710..884) -->
+  <rect x="36" y="710" width="1248" height="174" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.3"/>
+  <rect x="48" y="719" width="110" height="22" rx="4" fill="#059669"/>
+  <text x="103" y="734" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">调优后 · 稳态</text>
+  <text x="170" y="734" font-size="11" font-weight="700" fill="#065F46">packetsize=1200 (16B对齐) → 内层总长 ~1308B ≤ TUN 1340 → 全链路零分片 + 较低 PPS 最优平衡</text>
+
+  <!-- Track B Arrows (Right -> Left) -->
+  <line x1="1018" y1="810" x2="972" y2="810" stroke="#059669" stroke-width="2.4" marker-end="url(#arrow-emerald)"/>
+  <line x1="702" y1="810" x2="656" y2="810" stroke="#059669" stroke-width="2.4" marker-end="url(#arrow-emerald)"/>
+  <line x1="358" y1="810" x2="312" y2="810" stroke="#059669" stroke-width="2.4" marker-end="url(#arrow-emerald)"/>
+
+  <!-- Track B Card 4 (Col 4: x=1018..1272) -->
+  <rect x="1018" y="750" width="254" height="122" rx="7" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="1145" y="770" text-anchor="middle" font-size="11.2" font-weight="700" fill="#065F46">① 远端发包入 TUN (1340B)</text>
+  <text x="1145" y="789" text-anchor="middle" font-size="10" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#334155">1200B 载荷 + ~108B 头 ≈ 1308B</text>
+  <rect x="1030" y="799" width="230" height="24" rx="5" fill="#D1FAE5" stroke="#059669" stroke-width="1"/>
+  <text x="1145" y="815" text-anchor="middle" font-size="9.8" font-weight="700" fill="#065F46">1308B ≤ 1340B (余量 32B · 零分片)</text>
+  <text x="1145" y="842" text-anchor="middle" font-size="9.8" fill="#475569">单包塞满 TUN 上限 (1232B 以下)</text>
+  <text x="1145" y="860" text-anchor="middle" font-size="9.5" font-weight="600" fill="#047857">相比 1024B 方案减少 ~15% PPS</text>
+
+  <!-- Track B Card 3 (Col 3: x=702..968) -->
+  <rect x="702" y="750" width="266" height="122" rx="7" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="835" y="770" text-anchor="middle" font-size="11.2" font-weight="700" fill="#065F46">② 公网 P2P 单包直达</text>
+  <text x="835" y="789" text-anchor="middle" font-size="10" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#334155">~1308B + EasyTier/UDP 头 &lt; 1492B</text>
+  <rect x="714" y="799" width="242" height="24" rx="5" fill="#D1FAE5" stroke="#059669" stroke-width="1"/>
+  <text x="835" y="815" text-anchor="middle" font-size="9.8" font-weight="700" fill="#065F46">单包直达 · 外层零二次分片</text>
+  <text x="835" y="842" text-anchor="middle" font-size="9.8" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#475569">外层包总长 ~1350B &lt; PPPoE 1492</text>
+  <text x="835" y="860" text-anchor="middle" font-size="9.5" font-weight="600" fill="#047857">RTT 13.05 ms · 裸 UDP 最小开销</text>
+
+  <!-- Track B Card 2 (Col 2: x=358..652) -->
+  <rect x="358" y="750" width="294" height="122" rx="7" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="505" y="770" text-anchor="middle" font-size="11.2" font-weight="700" fill="#065F46">③ main-gw 无损透传</text>
+  <text x="505" y="789" text-anchor="middle" font-size="10" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#334155">pppoe-wan (1492) → et_tun0 (1340)</text>
+  <rect x="372" y="799" width="266" height="24" rx="5" fill="#D1FAE5" stroke="#059669" stroke-width="1"/>
+  <text x="505" y="815" text-anchor="middle" font-size="9.8" font-weight="700" fill="#065F46">无需分片重组 · 直转 br-lan (1500)</text>
+  <text x="505" y="842" text-anchor="middle" font-size="9.8" fill="#475569">双栈 UDP/TCP 11010 直通放行</text>
+  <text x="505" y="860" text-anchor="middle" font-size="9.5" font-weight="600" fill="#047857">消除队列抖动与单包重组放大效应</text>
+
+  <!-- Track B Card 1 (Col 1: x=42..308) -->
+  <rect x="42" y="750" width="266" height="122" rx="7" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.2" filter="url(#card-shadow)"/>
+  <text x="175" y="770" text-anchor="middle" font-size="11.2" font-weight="700" fill="#065F46">④ lan-client 验收结果</text>
+  <text x="175" y="789" text-anchor="middle" font-size="10" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#334155">日志: custom packet size: 1200</text>
+  <rect x="54" y="799" width="242" height="24" rx="5" fill="#D1FAE5" stroke="#059669" stroke-width="1"/>
+  <text x="175" y="815" text-anchor="middle" font-size="9.8" font-weight="700" font-family="Consolas, 'Cascadia Mono', 'DejaVu Sans Mono', monospace" fill="#065F46">160.33 MB 串流 · 丢包率 0.0%</text>
+  <text x="175" y="842" text-anchor="middle" font-size="9.8" fill="#475569">1920x1200@144Hz / 15 Mbps 稳态</text>
+  <text x="175" y="860" text-anchor="middle" font-size="9.5" font-weight="600" fill="#047857">突发丢帧与 ABR 超时彻底消除</text>
+
+  <!-- ==================== BOTTOM LEGEND BAR (y=908..946) ==================== -->
+  <rect x="24" y="908" width="1272" height="38" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="42" y="931" font-size="11" font-weight="700" fill="#334155">图例 Legend:</text>
+
+  <line x1="128" y1="927" x2="156" y2="927" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="163" y="931" font-size="10.8" fill="#334155">LAN 物理链路 (1500)</text>
+
+  <line x1="300" y1="927" x2="328" y2="927" stroke="#0369A1" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="335" y="931" font-size="10.8" fill="#334155">PPPoE / 公网 UDP (1492)</text>
+
+  <rect x="488" y="918" width="24" height="16" rx="3" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3"/>
+  <text x="519" y="931" font-size="10.8" fill="#334155">TUN 瓶颈 (1340)</text>
+
+  <line x1="634" y1="927" x2="664" y2="927" stroke="#D97706" stroke-width="2.2" stroke-dasharray="6 3" marker-end="url(#arrow-amber)"/>
+  <text x="673" y="931" font-size="10.8" fill="#334155">RTSP 控制面协商</text>
+
+  <line x1="796" y1="927" x2="826" y2="927" stroke="#DC2626" stroke-width="2.4" marker-end="url(#arrow-red)"/>
+  <text x="835" y="931" font-size="10.8" fill="#334155">调优前分片路径 (1392B)</text>
+
+  <line x1="998" y1="927" x2="1028" y2="927" stroke="#059669" stroke-width="2.4" marker-end="url(#arrow-emerald)"/>
+  <text x="1037" y="931" font-size="10.8" fill="#334155">调优后零分片路径 (1200B)</text>
+</svg>
