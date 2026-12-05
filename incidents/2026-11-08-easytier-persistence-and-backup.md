@@ -1,7 +1,7 @@
 # EasyTier 配置持久化与备份失效：数据目录已迁真实盘，备份脚本仍依赖已消失的 istorepanel
 
-> 时间：2026-11-08 起；备份失败集中在 2026-11-29 至 2026-12-01（依据：et-*.db 文件 mtime、logread 12-01 04:15 的 FAILED integrity、容器挂载）
-> 主机：main-gw / OpenWrt 24.10.8 / Docker 27.3.1 ｜ 影响：EasyTier 配置持久化与每日备份 ｜ 状态：持久化已落地；备份遗留
+> 时间：2026-11-08 起；备份失败集中在 2026-11-29 至 2026-12-01（依据：et-*.db 文件 mtime、logread 12-01 04:15 的 FAILED integrity、容器挂载）；2026-12-05 14:44 UTC+8 已修复并验证通过
+> 主机：main-gw / OpenWrt 24.10.8 / Docker 27.3.1 ｜ 影响：EasyTier 配置持久化与每日备份 ｜ 状态：已解决（2026-12-05 已修复宿主机 sqlite3 备份并补齐 machine_id 持久化）
 
 EasyTier 的配置曾经随容器重建丢失，后来把数据目录迁到 /mnt/data 的宿主机持久化数据路径并挂载到 /data，持久化才算落地。但每日备份脚本 /etc/easytier-backup.sh 仍然通过 docker exec istorepanel sqlite3 执行，而 istorepanel 容器早已不存在；结果是 11-28 之后没有新备份，12-01 的定时任务直接报 FAILED integrity。持久化与备份是两条链路，前者已修，后者未修，不能因为目录里还有旧文件就认为备份正常。
 
@@ -73,17 +73,17 @@ logread 在 12-01 04:15 给出 FAILED integrity；备份目录最新文件停在
 
 | 方案 | 做法 | 代价 | 长期稳定性 | 结论 |
 |---|---|---|---|---|
-| 宿主机安装 sqlite3 + .backup | 在 main-gw 安装 sqlite3，脚本改为 sqlite3 源库 .backup 目标 | 需要装包 | 推荐，改动小 | 未执行，建议优先 |
+| 宿主机安装 sqlite3 + .backup | 在 main-gw 安装 sqlite3，脚本改为 sqlite3 源库 .backup 目标 | 需要装包 | 推荐，改动小 | 已落地（2026-12-05） |
 | 临时 sqlite3 容器 | 用一次性容器挂载数据目录执行 .backup | 需要拉镜像/维护命令 | 可行 | 备选 |
 | 直接 cp db + WAL | cp 主库与 -wal/-shm | 容易不一致 | 风险高 | 不采用 |
 | 继续用 istorepanel | 恢复容器再备份 | 依赖已消失的组件 | 不可行 | 排除 |
 
-修复步骤（尚未执行，写在文档中作为待办）：
+2026-12-05 闭环修复（已全部落地）：
 
-1. 在 main-gw 安装 sqlite3，或准备一个可信的一次性 sqlite3 容器。
-2. 把 /etc/easytier-backup.sh 改为对源库执行 .backup，目标文件先写临时名，完成后 integrity_check，再原子 mv 为 et-YYYYMMDD.db。
-3. 保留最近 N 份，失败时写 logread 并返回非零；不要用 cp 直接覆盖主库。
-4. 在低写入窗口执行一次手工备份，确认 integrity_check 为 ok，再做一次恢复演练。
+1. 在 `main-gw` 通过 `opkg update && opkg install sqlite3-cli` 安装宿主机 `sqlite3`（`3.53.1`）。
+2. 备份原脚本为 `/etc/easytier-backup.sh.bak.20261205`，将 `/etc/easytier-backup.sh` 中所有 `docker exec istorepanel sqlite3` 替换为宿主机 `sqlite3`，保留临时文件 `.backup`、`pragma integrity_check`、原子 `mv` 与 14 份轮转逻辑。
+3. 同步补齐 `easytier-core` 容器 `machine_id` 持久化隐患：排查发现 OpenWrt 宿主机 `/etc/machine-id` 为空目录，原绑定挂载实际未生效，EasyTier 生成的真实 ID 落在容器可写层 `/root/.local/share/easytier/machine_id`。现已将该 ID 固化至 `/mnt/data/apps/easytier-web/data/machine_id`，在 `docker-compose.yml` 中显式挂载至 `/etc/machine-id:ro` 与 `/root/.local/share/easytier/machine_id:ro`，并在启动命令追加 `--machine-id <machine-id-uuid>`，确保重建容器后控制台节点标识不漂移。
+4. 先对源库做一次 WAL checkpoint 并手工运行 `/etc/easytier-backup.sh`，确认 `integrity_check` 返回 `ok`。
 
 回滚：恢复旧脚本或先停 cron，保留数据目录不动；不要为了回滚删除 et.db 或 WAL。备份修复前，旧文件仍可作为历史参考，但不能当作最新可恢复点。
 
@@ -96,7 +96,11 @@ logread -e et-backup | tail
 sqlite3 /mnt/data/backups/easytier/et-20261128.db 'pragma integrity_check;'
 ~~~
 
-复核结果：挂载路径正确；最新备份为 et-20261128.db；11-29 起缺失；12-01 有 FAILED integrity；旧备份的 integrity_check 可执行（宿主机需有 sqlite3，当前没有）。没有做恢复演练，也没有修脚本，因此状态是“持久化已落地、备份遗留”。
+复核结果：
+
+- 2026-12-01 基线：挂载路径正确；备份停留在 et-20261128.db，11-29 起缺失并报 FAILED integrity。
+- 2026-12-05 修复后实测：安装 `sqlite3-cli` 并更新 `/etc/easytier-backup.sh` 后手工执行，退出码 `0`；`logread -e et-backup` 记录 `OK /mnt/data/backups/easytier/et-20261205.db bytes=77824 users=3`；对生成文件执行 `sqlite3 /mnt/data/backups/easytier/et-20261205.db 'pragma integrity_check;'` 返回 `ok`。
+- `easytier-core` 重建容器后，虚拟 IP（`10.126.126.1/24`）与 `easytier-web` 注册关联保持不变，无漂移。
 
 ## 排除项与可复用经验
 

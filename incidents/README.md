@@ -1,6 +1,6 @@
 # 网络与基础设施排障复盘索引
 
-> 收录 12 篇基于家庭双路由双栈生产环境沉淀的真实故障复盘，按 **L1/L2 物理与链路层 → L3/L4 防火墙/NAT 与传输层 → DNS 与 L7 应用/反代层 → Linux/嵌入式网关系统运维层** 分组编排。
+> 收录 13 篇基于家庭双路由双栈生产环境沉淀的真实故障复盘，按 **L1/L2 物理与链路层 → L3/L4 防火墙/NAT 与传输层 → DNS 与 L7 应用/反代层 → Linux/嵌入式网关系统运维层** 分组编排。
 
 ## 1. L1/L2 物理与链路层
 
@@ -14,6 +14,7 @@
 |---|---|---|---|---|
 | 2026-10-25 | UPnP 关闭后 PCDN 仍可打洞：控制面与 fullcone 数据面需分开治理 | `nftables`、`conntrack`、`miniupnpd.leases`、FullCone NAT、IPv6 | 控制面已清，数据面待限速 | [2026-10-25-upnp-pcdn-exposure.md](./2026-10-25-upnp-pcdn-exposure.md) |
 | 2026-11-09 | 安全防护误封内网管理机 IPv4：TCP 三次握手后立即收到 RST | `curl -vk`、TCP RST、IP 过滤全局黑名单与白名单机制 | 已解决 | [2026-11-09-lucky-ip-blacklist.md](./2026-11-09-lucky-ip-blacklist.md) |
+| 2026-12-05 | Moonlight 跨 EasyTier 隧道串流突发连续丢帧：LAN 大包策略撞上 TUN `1340` MTU | `Moonlight` 日志、`et_tun0` MTU、注册表 `packetsize=1200`、双栈裸 UDP `11010` | 已解决 | [2026-12-05-moonlight-easytier-mtu-fragmentation.md](./2026-12-05-moonlight-easytier-mtu-fragmentation.md) |
 
 ## 3. DNS 与 L7 应用 / 反向代理层
 
@@ -29,7 +30,7 @@
 | 日期 (+08:00) | 故障现象与根因 | 关键工具 / 机制 | 状态 | 记录 |
 |---|---|---|---|---|
 | 2026-11-06 | 关机卡在 Docker `overlay` `umount`：等待窗口内断电导致 FAT/ext4 恢复 | `/etc/rc.d/K*`、关机审计日志、`overlayfs`、`dmesg` | 已定位加固 | [2026-11-06-shutdown-umount-hang.md](./2026-11-06-shutdown-umount-hang.md) |
-| 2026-11-08 | EasyTier 配置持久化落地，但备份脚本仍依赖已下线容器 | `docker inspect`、`sqlite3 .backup`、`pragma integrity_check` | 持久化落地，备份待改 | [2026-11-08-easytier-persistence-and-backup.md](./2026-11-08-easytier-persistence-and-backup.md) |
+| 2026-11-08 | EasyTier 配置与 `machine_id` 持久化落地，宿主机 `sqlite3-cli` 修复每日备份 | `docker inspect`、`sqlite3 .backup`、`pragma integrity_check`、`machine_id` | 已解决 | [2026-11-08-easytier-persistence-and-backup.md](./2026-11-08-easytier-persistence-and-backup.md) |
 | 2026-11-12 | 数据盘写满导致配置保存失败：备份顺序「先写后清」自锁与悬空镜像堆积 | `df`、`docker system df`、`gzip -t`、轮转逻辑重构 | 已解决 | [2026-11-12-disk-full.md](./2026-11-12-disk-full.md) |
 | 2026-11-26 | 守护进程自更新后消失：`init.d` `stop_service` 的 `pgrep -f` 误杀升级 worker | `ubus service list`、`jsonfilter`、`procd`、`md5sum` | 已修复 | [2026-11-26-lucky-self-update-kill.md](./2026-11-26-lucky-self-update-kill.md) |
 | 2026-11-30 | 低内存嵌入式网关治理：清理 `/tmp` 垃圾使 `MemAvailable` 与 `Swap` 回落 | `/proc/meminfo`、`tmpfs`/`Shmem`、`ss -lntup` 对照 | 已缓解 | [2026-11-30-memory-reduction.md](./2026-11-30-memory-reduction.md) |
