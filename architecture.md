@@ -47,7 +47,7 @@
 | 架构模块 | 涉及协议 / 机制 | 沉淀的典型排障案例 |
 |---|---|---|
 | **L1/L2 物理与交换接入** | 以太网 PHY 自协商、EEE、交换芯片端口映射 | [WOL 主机链路协商降速至 10Mb/s 定位](./incidents/2026-11-12-wol-host-10mbps-link.md) |
-| **L3/L4 状态防火墙与 NAT** | `fw4/nftables`、`conntrack`、FullCone NAT、TCP RST、Overlay MTU | [UPnP 关闭后 PCDN 仍可打洞治理](./incidents/2026-10-25-upnp-pcdn-exposure.md)、[IP 过滤误封引发 TCP RST 排查](./incidents/2026-11-09-lucky-ip-blacklist.md)、[Moonlight 跨 EasyTier 隧道 MTU 分片调优](./incidents/2026-12-05-moonlight-easytier-mtu-fragmentation.md) |
+| **L3/L4 状态防火墙与 NAT** | `fw4/nftables`、`conntrack`、FullCone NAT、TCP RST、Overlay MTU | [UPnP 关闭后 PCDN 仍可打洞治理](./incidents/2026-10-25-upnp-pcdn-exposure.md)、[IP 过滤误封引发 TCP RST 排查](./incidents/2026-11-09-lucky-ip-blacklist.md)、[Moonlight 跨 EasyTier 隧道 MTU 分片调优](./incidents/2026-12-05-moonlight-easytier-mtu-fragmentation.md)、[EasyTier 按需 Mesh 与容器 DNS 解耦](./incidents/2026-12-06-easytier-on-demand-mesh-and-dns.md) |
 | **DNS 与服务发现** | `dnsmasq`、SRV 回退、DoH 交叉校验、污染抑制 | [域名直查 NXDOMAIN 但服务可连（SRV 机制）](./incidents/2026-08-20-nxdomain-game-connectable.md)、[上游 DNS 污染拦截与 UCI 语法避坑](./incidents/2026-11-09-github-raw-dns.md) |
 | **L7 反向代理与存储协议** | HTTP `Origin`/`Host` 校验、WebDAV `ENOSPC` 映射 | [反代后台白屏（Host 改写冲突）](./incidents/2026-09-14-lucky-reverse-proxy-blank-screen.md)、[WebDAV 0 字节残留（overlayfs 写满）](./incidents/2026-09-14-webdav-upload-failure.md) |
 | **网关运行时与数据可靠性** | `procd`/`ubus`、Docker `overlay`、`tmpfs`、SQLite `.backup` | [关机卡在 overlay umount](./incidents/2026-11-06-shutdown-umount-hang.md)、[EasyTier 持久化与备份断裂](./incidents/2026-11-08-easytier-persistence-and-backup.md)、[备份自锁满盘](./incidents/2026-11-12-disk-full.md)、[init 误杀升级 worker](./incidents/2026-11-26-lucky-self-update-kill.md)、[嵌入式低内存治理](./incidents/2026-11-30-memory-reduction.md) |

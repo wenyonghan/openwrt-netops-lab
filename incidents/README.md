@@ -1,6 +1,6 @@
 # 网络与基础设施排障复盘索引
 
-> 收录 13 篇基于家庭双路由双栈生产环境沉淀的真实故障复盘，按 **L1/L2 物理与链路层 → L3/L4 防火墙/NAT 与传输层 → DNS 与 L7 应用/反代层 → Linux/嵌入式网关系统运维层** 分组编排。
+> 收录 14 篇基于家庭双路由双栈生产环境沉淀的真实故障复盘，按 **L1/L2 物理与链路层 → L3/L4 防火墙/NAT 与传输层 → DNS 与 L7 应用/反代层 → Linux/嵌入式网关系统运维层** 分组编排。
 
 ## 1. L1/L2 物理与链路层
 
@@ -15,6 +15,7 @@
 | 2026-10-25 | UPnP 关闭后 PCDN 仍可打洞：控制面与 fullcone 数据面需分开治理 | `nftables`、`conntrack`、`miniupnpd.leases`、FullCone NAT、IPv6 | 控制面已清，数据面待限速 | [2026-10-25-upnp-pcdn-exposure.md](./2026-10-25-upnp-pcdn-exposure.md) |
 | 2026-11-09 | 安全防护误封内网管理机 IPv4：TCP 三次握手后立即收到 RST | `curl -vk`、TCP RST、IP 过滤全局黑名单与白名单机制 | 已解决 | [2026-11-09-lucky-ip-blacklist.md](./2026-11-09-lucky-ip-blacklist.md) |
 | 2026-12-05 | Moonlight 跨 EasyTier 隧道串流突发连续丢帧：LAN 大包策略撞上 TUN `1340` MTU | `Moonlight` 日志、`et_tun0` MTU、注册表 `packetsize=1200`、双栈裸 UDP `11010` | 已解决 | [2026-12-05-moonlight-easytier-mtu-fragmentation.md](./2026-12-05-moonlight-easytier-mtu-fragmentation.md) |
+| 2026-12-06 | EasyTier 从纯 C/S 演进为按需 Mesh（`lazy_p2p`）及宿主容器独立 DNS 解耦 | `lazy_p2p`、独立 `resolv.conf`、`et.db` `json_set`、STUN | 已解决 | [2026-12-06-easytier-on-demand-mesh-and-dns.md](./2026-12-06-easytier-on-demand-mesh-and-dns.md) |
 
 ## 3. DNS 与 L7 应用 / 反向代理层
 
